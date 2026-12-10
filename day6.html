@@ -1,0 +1,1592 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="GameZone — сайт о современных играх, игровом оборудовании и аксессуарах.">
+    <title>GameZone — Мир гейминга</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080808;
+            color: #ffffff;
+            line-height: 1.5;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            width: 100%;
+            background: #0c0c0c;
+            border-bottom: 1px solid #242424;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #9cff00;
+        }
+
+        .navigation ul {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .navigation a {
+            color: #cccccc;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .navigation a:hover,
+        .navigation a.active {
+            color: #9cff00;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            background: #141414;
+            border: 1px solid #2b2b2b;
+            border-radius: 3px;
+            padding: 3px;
+            gap: 2px;
+        }
+
+        .lang-btn {
+            border: 0;
+            background: transparent;
+            color: #bbbbbb;
+            font-size: 12px;
+            font-weight: bold;
+            padding: 6px 9px;
+            border-radius: 2px;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .lang-btn:hover {
+            color: #ffffff;
+        }
+
+        .lang-btn.active {
+            background: #9cff00;
+            color: #080808;
+        }
+
+        .header-button {
+            padding: 12px 22px;
+            background: #9cff00;
+            color: #080808;
+            font-size: 13px;
+            font-weight: bold;
+            border-radius: 3px;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        .header-button:hover {
+            background: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            min-height: 650px;
+            display: flex;
+            position: relative;
+            overflow: hidden;
+            background: #126f70;
+        }
+
+        .hero-content {
+            width: 50%;
+            padding: 90px 6%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 3;
+        }
+
+        .hero-label {
+            color: #9cff00;
+            font-size: 14px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            max-width: 700px;
+            font-family: Georgia, serif;
+            font-size: clamp(42px, 5vw, 72px);
+            line-height: 1.05;
+            margin-bottom: 25px;
+        }
+
+        .hero-description {
+            max-width: 560px;
+            color: #e0eeee;
+            font-size: 18px;
+            margin-bottom: 35px;
+        }
+
+        .hero-link {
+            width: fit-content;
+            padding: 16px 30px;
+            background: #9cff00;
+            color: #101010;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .hero-link:hover {
+            background: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        .hero-figure {
+            width: 50%;
+            min-height: 650px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-figure img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: opacity 0.5s ease, transform 5s ease;
+        }
+
+        .hero-figure::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(18, 111, 112, 0.8), transparent 40%);
+        }
+
+        .hero-decoration {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: #9cff00;
+            opacity: 0.12;
+            border-radius: 50%;
+            right: -150px;
+            bottom: -150px;
+        }
+
+        .slider-controls {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .slider-arrow {
+            width: 42px;
+            height: 42px;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .slider-arrow:hover {
+            background: white;
+            color: black;
+        }
+
+        .slider-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .slider-dot {
+            width: 9px;
+            height: 9px;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .slider-dot.active {
+            width: 28px;
+            border-radius: 10px;
+            background: #9cff00;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            margin-bottom: 50px;
+        }
+
+        .section-label {
+            color: #9cff00;
+            font-size: 13px;
+            font-weight: bold;
+            letter-spacing: 3px;
+        }
+
+        .section-title {
+            font-size: 42px;
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .section-description {
+            max-width: 650px;
+            color: #888888;
+            font-size: 16px;
+        }
+
+        .categories {
+            background: #0e0e0e;
+        }
+
+        .category-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category-card {
+            min-height: 280px;
+            position: relative;
+            overflow: hidden;
+            background: #151515;
+            border: 1px solid #292929;
+        }
+
+        .category-card figure {
+            width: 100%;
+            height: 100%;
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .category-card:hover img {
+            transform: scale(1.08);
+        }
+
+        .category-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(transparent 20%, rgba(0, 0, 0, 0.9));
+        }
+
+        .category-content {
+            position: absolute;
+            left: 25px;
+            bottom: 25px;
+            z-index: 2;
+        }
+
+        .category-content h3 {
+            font-size: 24px;
+            margin-bottom: 5px;
+        }
+
+        .category-content p {
+            color: #cccccc;
+            font-size: 14px;
+        }
+
+        .products {
+            background: #080808;
+        }
+
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .product-card {
+            background: #111111;
+            border: 1px solid #242424;
+            transition: 0.3s;
+            overflow: hidden;
+        }
+
+        .product-card:hover {
+            border-color: #9cff00;
+            transform: translateY(-8px);
+        }
+
+        .product-card figure {
+            height: 280px;
+            overflow: hidden;
+            background: #181818;
+        }
+
+        .product-card img {
+            height: 100%;
+            object-fit: cover;
+            transition: 0.6s;
+        }
+
+        .product-card:hover img {
+            transform: scale(1.06);
+        }
+
+        .product-content {
+            padding: 25px;
+        }
+
+        .product-category {
+            color: #9cff00;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .product-content h3 {
+            font-size: 23px;
+            margin: 10px 0;
+        }
+
+        .product-content p {
+            color: #888888;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .product-bottom {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .price {
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .product-link {
+            color: #9cff00;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .about {
+            background: #126f70;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 48px;
+            margin: 15px 0 25px;
+        }
+
+        .about-content p {
+            color: #d8eeee;
+            font-size: 17px;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .about-link {
+            display: inline-block;
+            padding: 15px 25px;
+            background: #9cff00;
+            color: #101010;
+            font-weight: bold;
+        }
+
+        .about-figure {
+            height: 500px;
+            overflow: hidden;
+        }
+
+        .about-figure img {
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .features {
+            background: #0e0e0e;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .feature-card {
+            padding: 35px 25px;
+            background: #151515;
+            border: 1px solid #272727;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: #9cff00;
+        }
+
+        .feature-number {
+            color: #9cff00;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .feature-card h3 {
+            font-size: 21px;
+            margin: 20px 0 12px;
+        }
+
+        .feature-card p {
+            color: #888888;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .news {
+            background: #080808;
+        }
+
+        .news-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .news-card {
+            background: #111111;
+            border: 1px solid #242424;
+            overflow: hidden;
+        }
+
+        .news-card figure {
+            height: 230px;
+            overflow: hidden;
+        }
+
+        .news-card img {
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        .news-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .news-content {
+            padding: 25px;
+        }
+
+        .news-date {
+            color: #9cff00;
+            font-size: 12px;
+        }
+
+        .news-content h3 {
+            font-size: 22px;
+            margin: 10px 0;
+        }
+
+        .news-content p {
+            color: #888888;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .cta {
+            padding: 100px 5%;
+            background: linear-gradient(135deg, #9cff00, #54a000);
+            color: #080808;
+            text-align: center;
+        }
+
+        .cta h2 {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        .cta p {
+            max-width: 650px;
+            margin: 0 auto 30px;
+            font-size: 17px;
+        }
+
+        .cta-link {
+            display: inline-block;
+            padding: 16px 32px;
+            background: #080808;
+            color: white;
+            font-weight: bold;
+        }
+
+        .footer {
+            background: #050505;
+            padding: 70px 0 30px;
+            border-top: 1px solid #222222;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            padding-bottom: 50px;
+            border-bottom: 1px solid #222222;
+        }
+
+        .footer-brand h2 {
+            font-size: 27px;
+            margin-bottom: 15px;
+        }
+
+        .footer-brand span {
+            color: #9cff00;
+        }
+
+        .footer-brand p {
+            max-width: 350px;
+            color: #777777;
+            line-height: 1.7;
+        }
+
+        .footer-column h3 {
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .footer-column ul {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .footer-column a {
+            color: #777777;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .footer-column a:hover {
+            color: #9cff00;
+        }
+
+        .footer-bottom {
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            color: #555555;
+            font-size: 13px;
+        }
+
+        @media (max-width: 1000px) {
+            .navigation {
+                display: none;
+            }
+
+            .category-list,
+            .feature-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-figure {
+                height: 400px;
+            }
+
+            .footer-top {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 800px) {
+            .hero {
+                flex-direction: column;
+            }
+
+            .hero-content {
+                width: 100%;
+                min-height: 520px;
+                padding: 70px 25px;
+            }
+
+            .hero-figure {
+                width: 100%;
+                min-height: 400px;
+            }
+
+            .product-list,
+            .news-list {
+                grid-template-columns: 1fr;
+            }
+
+            .section {
+                padding: 70px 0;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .header-button {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 42px;
+            }
+
+            .hero-description {
+                font-size: 16px;
+            }
+
+            .category-list,
+            .feature-list {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 32px;
+            }
+
+            .about-content h2 {
+                font-size: 36px;
+            }
+
+            .cta h2 {
+                font-size: 35px;
+            }
+
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-container">
+            <a href="#" class="logo">Game<span>Zone</span></a>
+
+            <nav class="navigation" data-i18n-aria="navAria">
+                <ul>
+                    <li><a href="#home" class="active" data-i18n="navHome">Главная</a></li>
+                    <li><a href="#categories" data-i18n="navCategories">Категории</a></li>
+                    <li><a href="#products" data-i18n="navProducts">Товары</a></li>
+                    <li><a href="#about" data-i18n="navAbout">О нас</a></li>
+                    <li><a href="#news" data-i18n="navNews">Новости</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <div class="lang-switcher" role="group" aria-label="Language switcher">
+                    <button type="button" class="lang-btn active" data-lang="ru">RU</button>
+                    <button type="button" class="lang-btn" data-lang="en">EN</button>
+                    <button type="button" class="lang-btn" data-lang="pl">PL</button>
+                </div>
+
+                <a href="#contact" class="header-button" data-i18n="headerCta">КОНТАКТЫ</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <span class="hero-label" id="heroLabel">НОВИНКА</span>
+                <h1 class="hero-title" id="heroTitle">Войдите в новый игровой мир</h1>
+                <p class="hero-description" id="heroDescription">Находите свежие игры, оборудование и аксессуары в одном месте.</p>
+                <a href="#products" class="hero-link" data-i18n="heroCta">ПОДРОБНЕЕ →</a>
+            </div>
+
+            <figure class="hero-figure">
+                <img id="heroImage" src="https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=1400&q=85" alt="Игровой контроллер" data-i18n-alt="heroAlt">
+            </figure>
+
+            <div class="hero-decoration"></div>
+
+            <div class="slider-controls">
+                <button class="slider-arrow" id="prev" type="button" data-i18n-aria="prevSlide">←</button>
+                <div class="slider-dots">
+                    <button class="slider-dot active" type="button" data-i18n-aria="dot1"></button>
+                    <button class="slider-dot" type="button" data-i18n-aria="dot2"></button>
+                    <button class="slider-dot" type="button" data-i18n-aria="dot3"></button>
+                </div>
+                <button class="slider-arrow" id="next" type="button" data-i18n-aria="nextSlide">→</button>
+            </div>
+        </section>
+
+        <section class="section categories" id="categories">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-label" data-i18n="catLabel">КАТЕГОРИИ</span>
+                    <h2 class="section-title" data-i18n="catTitle">Выберите свой формат игры</h2>
+                    <p class="section-description" data-i18n="catDesc">Подберите подходящее направление и откройте новые возможности для игры.</p>
+                </header>
+
+                <div class="category-list">
+                    <article class="category-card">
+                        <figure>
+                            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80" alt="Игровой компьютер" data-i18n-alt="cat1Alt">
+                        </figure>
+                        <div class="category-content">
+                            <h3 data-i18n="cat1Title">PC Gaming</h3>
+                            <p data-i18n="cat1Desc">Игры для ПК</p>
+                        </div>
+                    </article>
+
+                    <article class="category-card">
+                        <figure>
+                            <img src="https://images.unsplash.com/photo-1486572788966-cfd3df1f5b42?auto=format&fit=crop&w=800&q=80" alt="Игровая консоль" data-i18n-alt="cat2Alt">
+                        </figure>
+                        <div class="category-content">
+                            <h3 data-i18n="cat2Title">Console</h3>
+                            <p data-i18n="cat2Desc">Консольные игры</p>
+                        </div>
+                    </article>
+
+                    <article class="category-card">
+                        <figure>
+                            <img src="https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=800&q=80" alt="Игровой контроллер" data-i18n-alt="cat3Alt">
+                        </figure>
+                        <div class="category-content">
+                            <h3 data-i18n="cat3Title">Controllers</h3>
+                            <p data-i18n="cat3Desc">Игровые контроллеры</p>
+                        </div>
+                    </article>
+
+                    <article class="category-card">
+                        <figure>
+                            <img src="https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=800&q=80" alt="Игровые аксессуары" data-i18n-alt="cat4Alt">
+                        </figure>
+                        <div class="category-content">
+                            <h3 data-i18n="cat4Title">Accessories</h3>
+                            <p data-i18n="cat4Desc">Игровые аксессуары</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section products" id="products">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-label" data-i18n="prodLabel">ТОВАРЫ</span>
+                    <h2 class="section-title" data-i18n="prodTitle">Популярные устройства</h2>
+                    <p class="section-description" data-i18n="prodDesc">Современные девайсы для комфортной и точной игры.</p>
+                </header>
+
+                <div class="product-list">
+                    <article class="product-card">
+                        <figure>
+                            <img src="https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=900&q=80" alt="Игровой контроллер" data-i18n-alt="p1Alt">
+                        </figure>
+                        <div class="product-content">
+                            <span class="product-category" data-i18n="p1Cat">CONTROLLER</span>
+                            <h3 data-i18n="p1Title">Gaming Controller</h3>
+                            <p data-i18n="p1Desc">Удобное управление и актуальный дизайн.</p>
+                            <div class="product-bottom">
+                                <span class="price">299 zł</span>
+                                <a href="#" class="product-link" data-i18n="moreLink">Подробнее →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <figure>
+                            <img src="https://images.unsplash.com/photo-1599669454699-248893623440?auto=format&fit=crop&w=900&q=80" alt="Игровая гарнитура" data-i18n-alt="p2Alt">
+                        </figure>
+                        <div class="product-content">
+                            <span class="product-category" data-i18n="p2Cat">HEADSET</span>
+                            <h3 data-i18n="p2Title">Gaming Headset</h3>
+                            <p data-i18n="p2Desc">Четкая передача звука в динамичных матчах.</p>
+                            <div class="product-bottom">
+                                <span class="price">349 zł</span>
+                                <a href="#" class="product-link" data-i18n="moreLink">Подробнее →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <figure>
+                            <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3?auto=format&fit=crop&w=900&q=80" alt="Механическая клавиатура" data-i18n-alt="p3Alt">
+                        </figure>
+                        <div class="product-content">
+                            <span class="product-category" data-i18n="p3Cat">KEYBOARD</span>
+                            <h3 data-i18n="p3Title">Mechanical Keyboard</h3>
+                            <p data-i18n="p3Desc">Механическая клавиатура с быстрым откликом.</p>
+                            <div class="product-bottom">
+                                <span class="price">449 zł</span>
+                                <a href="#" class="product-link" data-i18n="moreLink">Подробнее →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <figure>
+                            <img src="https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=900&q=80" alt="Игровая мышь" data-i18n-alt="p4Alt">
+                        </figure>
+                        <div class="product-content">
+                            <span class="product-category" data-i18n="p4Cat">MOUSE</span>
+                            <h3 data-i18n="p4Title">Gaming Mouse</h3>
+                            <p data-i18n="p4Desc">Легкий корпус и высокая точность сенсора.</p>
+                            <div class="product-bottom">
+                                <span class="price">199 zł</span>
+                                <a href="#" class="product-link" data-i18n="moreLink">Подробнее →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <figure>
+                            <img src="https://images.unsplash.com/photo-1547394765-185e1e68f34e?auto=format&fit=crop&w=900&q=80" alt="Игровой монитор" data-i18n-alt="p5Alt">
+                        </figure>
+                        <div class="product-content">
+                            <span class="product-category" data-i18n="p5Cat">MONITOR</span>
+                            <h3 data-i18n="p5Title">Gaming Monitor</h3>
+                            <p data-i18n="p5Desc">Качественная картинка и плавная развертка.</p>
+                            <div class="product-bottom">
+                                <span class="price">899 zł</span>
+                                <a href="#" class="product-link" data-i18n="moreLink">Подробнее →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="product-card">
+                        <figure>
+                            <img src="https://images.unsplash.com/photo-1592840062661-1c7f8c5b5e0b?auto=format&fit=crop&w=900&q=80" alt="Игровой сетап" data-i18n-alt="p6Alt">
+                        </figure>
+                        <div class="product-content">
+                            <span class="product-category" data-i18n="p6Cat">SETUP</span>
+                            <h3 data-i18n="p6Title">Gaming Setup</h3>
+                            <p data-i18n="p6Desc">Готовое рабочее и игровое пространство.</p>
+                            <div class="product-bottom">
+                                <span class="price">2499 zł</span>
+                                <a href="#" class="product-link" data-i18n="moreLink">Подробнее →</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section about" id="about">
+            <div class="container about-container">
+                <div class="about-content">
+                    <span class="section-label">GAMEZONE</span>
+                    <h2 data-i18n="aboutTitle">Гейминг — это больше, чем просто игра.</h2>
+                    <p data-i18n="aboutP1">Современный гейминг тесно связан с технологиями, дизайном и творчеством. GameZone объединяет актуальное оборудование, аксессуары и игровую культуру в одном пространстве.</p>
+                    <p data-i18n="aboutP2">От ПК до консолей — настройте свой игровой процесс так, как удобно именно вам.</p>
+                    <a href="#contact" class="about-link" data-i18n="aboutCta">СВЯЗАТЬСЯ С НАМИ</a>
+                </div>
+
+                <figure class="about-figure">
+                    <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1200&q=85" alt="Игровая комната" data-i18n-alt="aboutAlt">
+                </figure>
+            </div>
+        </section>
+
+        <section class="section features">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-label" data-i18n="featLabel">ПОЧЕМУ GAMEZONE?</span>
+                    <h2 class="section-title" data-i18n="featTitle">Улучшайте свой игровой опыт</h2>
+                </header>
+
+                <div class="feature-list">
+                    <article class="feature-card">
+                        <span class="feature-number">01</span>
+                        <h3 data-i18n="f1Title">Современные технологии</h3>
+                        <p data-i18n="f1Desc">Материалы и обзоры новинок игровой индустрии и железа.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-number">02</span>
+                        <h3 data-i18n="f2Title">Широкий выбор</h3>
+                        <p data-i18n="f2Desc">ПК, консоли, контроллеры, мониторы и полезные аксессуары.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-number">03</span>
+                        <h3 data-i18n="f3Title">Игровая культура</h3>
+                        <p data-i18n="f3Desc">Актуальные новости и интересные заметки об играх.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <span class="feature-number">04</span>
+                        <h3 data-i18n="f4Title">Простой интерфейс</h3>
+                        <p data-i18n="f4Desc">Понятная структура для быстрого перехода к нужным разделам.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section news" id="news">
+            <div class="container">
+                <header class="section-header">
+                    <span class="section-label" data-i18n="newsLabel">НОВОСТИ</span>
+                    <h2 class="section-title" data-i18n="newsTitle">Из мира гейминга</h2>
+                    <p class="section-description" data-i18n="newsDesc">Интересные темы и свежие тренды игровой индустрии.</p>
+                </header>
+
+                <div class="news-list">
+                    <article class="news-card">
+                        <figure>
+                            <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80" alt="Игровой компьютер" data-i18n-alt="n1Alt">
+                        </figure>
+                        <div class="news-content">
+                            <span class="news-date" data-i18n="n1Date">28 СЕНТЯБРЯ 2026</span>
+                            <h3 data-i18n="n1Title">Как собрать удобный gaming setup?</h3>
+                            <p data-i18n="n1Desc">Основные принципы грамотной организации игрового рабочего места.</p>
+                            <a href="#" class="product-link" data-i18n="readLink">ЧИТАТЬ →</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <figure>
+                            <img src="https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=900&q=80" alt="Игровой контроллер" data-i18n-alt="n2Alt">
+                        </figure>
+                        <div class="news-content">
+                            <span class="news-date" data-i18n="n2Date">25 СЕНТЯБРЯ 2026</span>
+                            <h3 data-i18n="n2Title">На что смотреть при выборе контроллера?</h3>
+                            <p data-i18n="n2Desc">Главные детали: эргономика корпуса, ход кнопок и посадка в руках.</p>
+                            <a href="#" class="product-link" data-i18n="readLink">ЧИТАТЬ →</a>
+                        </div>
+                    </article>
+
+                    <article class="news-card">
+                        <figure>
+                            <img src="https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=900&q=80" alt="Игровая комната" data-i18n-alt="n3Alt">
+                        </figure>
+                        <div class="news-content">
+                            <span class="news-date" data-i18n="n3Date">20 СЕНТЯБРЯ 2026</span>
+                            <h3 data-i18n="n3Title">Элементы удачного игрового сетапа</h3>
+                            <p data-i18n="n3Desc">Как сочетать системный блок, монитор, клавиатуру и подсветку.</p>
+                            <a href="#" class="product-link" data-i18n="readLink">ЧИТАТЬ →</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta" id="contact">
+            <h2 data-i18n="ctaTitle">Присоединяйтесь к игровому миру</h2>
+            <p data-i18n="ctaDesc">Изучайте новые решения, собирайте свой setup и получайте максимум эмоций от игры.</p>
+            <a href="#home" class="cta-link" data-i18n="ctaBtn">НАВЕРХ ↑</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h2>Game<span>Zone</span></h2>
+                    <p data-i18n="footerDesc">Современный информационный проект о гейминге: игры, девайсы, аксессуары и новости.</p>
+                </div>
+
+                <nav class="footer-column" data-i18n-aria="fNavCol1Aria">
+                    <h3 data-i18n="fCol1Title">Разделы</h3>
+                    <ul>
+                        <li><a href="#home" data-i18n="navHome">Главная</a></li>
+                        <li><a href="#categories" data-i18n="navCategories">Категории</a></li>
+                        <li><a href="#products" data-i18n="navProducts">Товары</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-column" data-i18n-aria="fNavCol2Aria">
+                    <h3 data-i18n="fCol2Title">Информация</h3>
+                    <ul>
+                        <li><a href="#about" data-i18n="navAbout">О нас</a></li>
+                        <li><a href="#news" data-i18n="navNews">Новости</a></li>
+                        <li><a href="#">FAQ</a></li>
+                    </ul>
+                </nav>
+
+                <nav class="footer-column" data-i18n-aria="fNavCol3Aria">
+                    <h3 data-i18n="fCol3Title">Контакты</h3>
+                    <ul>
+                        <li><a href="#">Instagram</a></li>
+                        <li><a href="#">Telegram</a></li>
+                        <li><a href="#">Email</a></li>
+                    </ul>
+                </nav>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Yerzhan Yedige</p>
+                <p data-i18n="footerRights">Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const i18n = {
+            ru: {
+                pageTitle: "GameZone — Мир гейминга",
+                metaDesc: "GameZone — сайт о современных играх, игровом оборудовании и аксессуарах.",
+                navAria: "Основная навигация",
+                navHome: "Главная",
+                navCategories: "Категории",
+                navProducts: "Товары",
+                navAbout: "О нас",
+                navNews: "Новости",
+                headerCta: "КОНТАКТЫ",
+                heroCta: "ПОДРОБНЕЕ →",
+                heroAlt: "Игровой контроллер",
+                prevSlide: "Предыдущий слайд",
+                nextSlide: "Следующий слайд",
+                dot1: "Первый слайд",
+                dot2: "Второй слайд",
+                dot3: "Третий слайд",
+                catLabel: "КАТЕГОРИИ",
+                catTitle: "Выберите свой формат игры",
+                catDesc: "Подберите подходящее направление и откройте новые возможности для игры.",
+                cat1Alt: "Игровой компьютер",
+                cat1Title: "PC Gaming",
+                cat1Desc: "Игры для ПК",
+                cat2Alt: "Игровая консоль",
+                cat2Title: "Console",
+                cat2Desc: "Консольные игры",
+                cat3Alt: "Игровой контроллер",
+                cat3Title: "Controllers",
+                cat3Desc: "Игровые контроллеры",
+                cat4Alt: "Игровые аксессуары",
+                cat4Title: "Accessories",
+                cat4Desc: "Игровые аксессуары",
+                prodLabel: "ТОВАРЫ",
+                prodTitle: "Популярные устройства",
+                prodDesc: "Современные девайсы для комфортной и точной игры.",
+                moreLink: "Подробнее →",
+                p1Alt: "Игровой контроллер",
+                p1Cat: "CONTROLLER",
+                p1Title: "Gaming Controller",
+                p1Desc: "Удобное управление и актуальный дизайн.",
+                p2Alt: "Игровая гарнитура",
+                p2Cat: "HEADSET",
+                p2Title: "Gaming Headset",
+                p2Desc: "Четкая передача звука в динамичных матчах.",
+                p3Alt: "Механическая клавиатура",
+                p3Cat: "KEYBOARD",
+                p3Title: "Mechanical Keyboard",
+                p3Desc: "Механическая клавиатура с быстрым откликом.",
+                p4Alt: "Игровая мышь",
+                p4Cat: "MOUSE",
+                p4Title: "Gaming Mouse",
+                p4Desc: "Легкий корпус и высокая точность сенсора.",
+                p5Alt: "Игровой монитор",
+                p5Cat: "MONITOR",
+                p5Title: "Gaming Monitor",
+                p5Desc: "Качественная картинка и плавная развертка.",
+                p6Alt: "Игровой сетап",
+                p6Cat: "SETUP",
+                p6Title: "Gaming Setup",
+                p6Desc: "Готовое рабочее и игровое пространство.",
+                aboutTitle: "Гейминг — это больше, чем просто игра.",
+                aboutP1: "Современный гейминг тесно связан с технологиями, дизайном и творчеством. GameZone объединяет актуальное оборудование, аксессуары и игровую культуру в одном пространстве.",
+                aboutP2: "От ПК до консолей — настройте свой игровой процесс так, как удобно именно вам.",
+                aboutCta: "СВЯЗАТЬСЯ С НАМИ",
+                aboutAlt: "Игровая комната",
+                featLabel: "ПОЧЕМУ GAMEZONE?",
+                featTitle: "Улучшайте свой игровой опыт",
+                f1Title: "Современные технологии",
+                f1Desc: "Материалы и обзоры новинок игровой индустрии и железа.",
+                f2Title: "Широкий выбор",
+                f2Desc: "ПК, консоли, контроллеры, мониторы и полезные аксессуары.",
+                f3Title: "Игровая культура",
+                f3Desc: "Актуальные новости и интересные заметки об играх.",
+                f4Title: "Простой интерфейс",
+                f4Desc: "Понятная структура для быстрого перехода к нужным разделам.",
+                newsLabel: "НОВОСТИ",
+                newsTitle: "Из мира гейминга",
+                newsDesc: "Интересные темы и свежие тренды игровой индустрии.",
+                readLink: "ЧИТАТЬ →",
+                n1Alt: "Игровой компьютер",
+                n1Date: "28 СЕНТЯБРЯ 2026",
+                n1Title: "Как собрать удобный gaming setup?",
+                n1Desc: "Основные принципы грамотной организации игрового рабочего места.",
+                n2Alt: "Игровой контроллер",
+                n2Date: "25 СЕНТЯБРЯ 2026",
+                n2Title: "На что смотреть при выборе контроллера?",
+                n2Desc: "Главные детали: эргономика корпуса, ход кнопок и посадка в руках.",
+                n3Alt: "Игровая комната",
+                n3Date: "20 СЕНТЯБРЯ 2026",
+                n3Title: "Элементы удачного игрового сетапа",
+                n3Desc: "Как сочетать системный блок, монитор, клавиатуру и подсветку.",
+                ctaTitle: "Присоединяйтесь к игровому миру",
+                ctaDesc: "Изучайте новые решения, собирайте свой setup и получайте максимум эмоций от игры.",
+                ctaBtn: "НАВЕРХ ↑",
+                footerDesc: "Современный информационный проект о гейминге: игры, девайсы, аксессуары и новости.",
+                fNavCol1Aria: "Разделы сайта",
+                fCol1Title: "Разделы",
+                fNavCol2Aria: "Информация",
+                fCol2Title: "Информация",
+                fNavCol3Aria: "Контакты",
+                fCol3Title: "Контакты",
+                footerRights: "Все права защищены.",
+                slides: [
+                    {
+                        label: "НОВИНКА",
+                        title: "Войдите в новый игровой мир",
+                        description: "Находите свежие игры, оборудование и аксессуары в одном месте.",
+                        image: "https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=1400&q=85"
+                    },
+                    {
+                        label: "GAMING",
+                        title: "Поднимите игру на новый уровень",
+                        description: "Получайте максимум эмоций от игры с современным оборудованием.",
+                        image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1400&q=85"
+                    },
+                    {
+                        label: "ACCESSORIES",
+                        title: "Создано для увлеченных игроков",
+                        description: "Контроллеры, гарнитуры и другие игровые аксессуары.",
+                        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85"
+                    }
+                ]
+            },
+            en: {
+                pageTitle: "GameZone — Gaming World",
+                metaDesc: "GameZone — a site about modern games, gaming hardware, and accessories.",
+                navAria: "Main navigation",
+                navHome: "Home",
+                navCategories: "Categories",
+                navProducts: "Products",
+                navAbout: "About",
+                navNews: "News",
+                headerCta: "CONTACT",
+                heroCta: "LEARN MORE →",
+                heroAlt: "Gaming controller",
+                prevSlide: "Previous slide",
+                nextSlide: "Next slide",
+                dot1: "First slide",
+                dot2: "Second slide",
+                dot3: "Third slide",
+                catLabel: "CATEGORIES",
+                catTitle: "Choose your gaming format",
+                catDesc: "Pick the right direction and explore new ways to play.",
+                cat1Alt: "Gaming PC",
+                cat1Title: "PC Gaming",
+                cat1Desc: "Computer games",
+                cat2Alt: "Gaming console",
+                cat2Title: "Console",
+                cat2Desc: "Console games",
+                cat3Alt: "Gaming controller",
+                cat3Title: "Controllers",
+                cat3Desc: "Gaming controllers",
+                cat4Alt: "Gaming accessories",
+                cat4Title: "Accessories",
+                cat4Desc: "Gaming accessories",
+                prodLabel: "PRODUCTS",
+                prodTitle: "Popular gear",
+                prodDesc: "Modern devices built for comfort and precision.",
+                moreLink: "Details →",
+                p1Alt: "Gaming controller",
+                p1Cat: "CONTROLLER",
+                p1Title: "Gaming Controller",
+                p1Desc: "Comfortable handling and a clean modern look.",
+                p2Alt: "Gaming headset",
+                p2Cat: "HEADSET",
+                p2Title: "Gaming Headset",
+                p2Desc: "Clear audio cues for fast-paced sessions.",
+                p3Alt: "Mechanical keyboard",
+                p3Cat: "KEYBOARD",
+                p3Title: "Mechanical Keyboard",
+                p3Desc: "Mechanical switches for crisp, rapid response.",
+                p4Alt: "Gaming mouse",
+                p4Cat: "MOUSE",
+                p4Title: "Gaming Mouse",
+                p4Desc: "Lightweight shell with accurate tracking.",
+                p5Alt: "Gaming monitor",
+                p5Cat: "MONITOR",
+                p5Title: "Gaming Monitor",
+                p5Desc: "Sharp visuals and smooth refresh rates.",
+                p6Alt: "Gaming setup",
+                p6Cat: "SETUP",
+                p6Title: "Gaming Setup",
+                p6Desc: "A complete desk setup ready for play.",
+                aboutTitle: "Gaming is more than just playing.",
+                aboutP1: "Modern gaming connects technology, design, and creativity. GameZone brings together current hardware, accessories, and gaming culture in one place.",
+                aboutP2: "From PC to consoles — tune your play environment to fit your style.",
+                aboutCta: "GET IN TOUCH",
+                aboutAlt: "Gaming room",
+                featLabel: "WHY GAMEZONE?",
+                featTitle: "Upgrade your play experience",
+                f1Title: "Modern Tech",
+                f1Desc: "Notes and updates on current gaming hardware and trends.",
+                f2Title: "Wide Selection",
+                f2Desc: "PCs, consoles, controllers, monitors, and accessories.",
+                f3Title: "Gaming Culture",
+                f3Desc: "Stories and updates from across the gaming space.",
+                f4Title: "Clean Interface",
+                f4Desc: "Straightforward layout for quick browsing.",
+                newsLabel: "NEWS",
+                newsTitle: "From the gaming world",
+                newsDesc: "Topics and developments shaping the gaming scene.",
+                readLink: "READ →",
+                n1Alt: "Gaming PC",
+                n1Date: "SEPTEMBER 28, 2026",
+                n1Title: "How to build a comfortable gaming setup?",
+                n1Desc: "Core ideas for organizing a practical gaming desk.",
+                n2Alt: "Gaming controller",
+                n2Date: "SEPTEMBER 25, 2026",
+                n2Title: "What to check when picking a controller?",
+                n2Desc: "Key factors: grip shape, button feel, and everyday comfort.",
+                n3Alt: "Gaming room",
+                n3Date: "SEPTEMBER 20, 2026",
+                n3Title: "Parts of a well-balanced setup",
+                n3Desc: "Pairing your tower, monitor, keyboard, and lighting.",
+                ctaTitle: "Step into the gaming world",
+                ctaDesc: "Explore new gear, build your setup, and get more out of every session.",
+                ctaBtn: "BACK TO TOP ↑",
+                footerDesc: "An informational site covering gaming: titles, hardware, accessories, and news.",
+                fNavCol1Aria: "Site sections",
+                fCol1Title: "Sections",
+                fNavCol2Aria: "Information",
+                fCol2Title: "Information",
+                fNavCol3Aria: "Contact",
+                fCol3Title: "Contact",
+                footerRights: "All rights reserved.",
+                slides: [
+                    {
+                        label: "NEW",
+                        title: "Enter a new gaming world",
+                        description: "Find fresh games, hardware, and accessories in one spot.",
+                        image: "https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=1400&q=85"
+                    },
+                    {
+                        label: "GAMING",
+                        title: "Take your play to the next level",
+                        description: "Get more out of every session with modern equipment.",
+                        image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1400&q=85"
+                    },
+                    {
+                        label: "ACCESSORIES",
+                        title: "Built for dedicated players",
+                        description: "Controllers, headsets, and other gaming accessories.",
+                        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85"
+                    }
+                ]
+            },
+            pl: {
+                pageTitle: "GameZone — Świat gamingu",
+                metaDesc: "GameZone — strona o nowoczesnych grach, sprzęcie gamingowym i akcesoriach.",
+                navAria: "Nawigacja główna",
+                navHome: "Start",
+                navCategories: "Kategorie",
+                navProducts: "Produkty",
+                navAbout: "O nas",
+                navNews: "Aktualności",
+                headerCta: "KONTAKT",
+                heroCta: "ZOBACZ WIĘCEJ →",
+                heroAlt: "Kontroler do gier",
+                prevSlide: "Poprzedni slajd",
+                nextSlide: "Następny slajd",
+                dot1: "Pierwszy slajd",
+                dot2: "Drugi slajd",
+                dot3: "Trzeci slajd",
+                catLabel: "KATEGORIE",
+                catTitle: "Wybierz swój styl grania",
+                catDesc: "Dobierz odpowiedni kierunek i odkryj nowe możliwości rozgrywki.",
+                cat1Alt: "Komputer gamingowy",
+                cat1Title: "PC Gaming",
+                cat1Desc: "Gry komputerowe",
+                cat2Alt: "Konsola do gier",
+                cat2Title: "Console",
+                cat2Desc: "Gry konsolowe",
+                cat3Alt: "Kontroler do gier",
+                cat3Title: "Controllers",
+                cat3Desc: "Kontrolery do gier",
+                cat4Alt: "Akcesoria gamingowe",
+                cat4Title: "Accessories",
+                cat4Desc: "Akcesoria gamingowe",
+                prodLabel: "PRODUKTY",
+                prodTitle: "Popularny sprzęt",
+                prodDesc: "Nowoczesne urządzenia zapewniające wygodę i precyzję.",
+                moreLink: "Szczegóły →",
+                p1Alt: "Kontroler do gier",
+                p1Cat: "CONTROLLER",
+                p1Title: "Gaming Controller",
+                p1Desc: "Wygodne sterowanie i dopracowany wygląd.",
+                p2Alt: "Zestaw słuchawkowy",
+                p2Cat: "HEADSET",
+                p2Title: "Gaming Headset",
+                p2Desc: "Wyraźny dźwięk podczas dynamicznej rozgrywki.",
+                p3Alt: "Klawiatura mechaniczna",
+                p3Cat: "KEYBOARD",
+                p3Title: "Mechanical Keyboard",
+                p3Desc: "Klawiatura mechaniczna o szybkiej reakcji.",
+                p4Alt: "Mysz gamingowa",
+                p4Cat: "MOUSE",
+                p4Title: "Gaming Mouse",
+                p4Desc: "Lekka obudowa i wysoka precyzja czujnika.",
+                p5Alt: "Monitor gamingowy",
+                p5Cat: "MONITOR",
+                p5Title: "Gaming Monitor",
+                p5Desc: "Wyraźny obraz i płynne odświeżanie.",
+                p6Alt: "Stanowisko gamingowe",
+                p6Cat: "SETUP",
+                p6Title: "Gaming Setup",
+                p6Desc: "Gotowe stanowisko do pracy i grania.",
+                aboutTitle: "Gaming to coś więcej niż sama gra.",
+                aboutP1: "Współczesny gaming łączy technologię, design i kreatywność. GameZone gromadzi aktualny sprzęt, akcesoria oraz kulturę grania w jednym miejscu.",
+                aboutP2: "Od PC po konsole — dopasuj stanowisko i rozgrywkę do własnych potrzeb.",
+                aboutCta: "SKONTAKTUJ SIĘ",
+                aboutAlt: "Pokój gamingowy",
+                featLabel: "DLACZEGO GAMEZONE?",
+                featTitle: "Popraw swój komfort gry",
+                f1Title: "Nowoczesne technologie",
+                f1Desc: "Materiały i przeglądy nowości ze świata sprzętu i gier.",
+                f2Title: "Szeroki wybór",
+                f2Desc: "PC, konsole, kontrolery, monitory oraz akcesoria.",
+                f3Title: "Kultura grania",
+                f3Desc: "Bieżące wiadomości i ciekawe teksty o grach.",
+                f4Title: "Przejrzysty układ",
+                f4Desc: "Prosta nawigacja pozwalająca szybko przejść do treści.",
+                newsLabel: "AKTUALNOŚCI",
+                newsTitle: "Ze świata gamingu",
+                newsDesc: "Ciekawe tematy i świeże kierunki w branży gier.",
+                readLink: "CZYTAJ →",
+                n1Alt: "Komputer gamingowy",
+                n1Date: "28 WRZEŚNIA 2026",
+                n1Title: "Jak zbudować wygodny gaming setup?",
+                n1Desc: "Podstawowe zasady ergonomicznego urządzenia stanowiska.",
+                n2Alt: "Kontroler do gier",
+                n2Date: "25 WRZEŚNIA 2026",
+                n2Title: "Na co zwrócić uwagę przy wyborze kontrolera?",
+                n2Desc: "Kształt uchwytu, praca przycisków oraz wygoda dłoni.",
+                n3Alt: "Pokój gamingowy",
+                n3Date: "20 WRZEŚNIA 2026",
+                n3Title: "Elementy udanego stanowiska do gier",
+                n3Desc: "Jak spójnie dobrać komputer, monitor, klawiaturę i oświetlenie.",
+                ctaTitle: "Dołącz do świata gamingu",
+                ctaDesc: "Poznawaj nowe rozwiązania, buduj swój setup i czerp więcej z każdej rozgrywki.",
+                ctaBtn: "DO GÓRY ↑",
+                footerDesc: "Serwis informacyjny o gamingu: gry, sprzęt, akcesoria i aktualności.",
+                fNavCol1Aria: "Sekcje serwisu",
+                fCol1Title: "Sekcje",
+                fNavCol2Aria: "Informacje",
+                fCol2Title: "Informacje",
+                fNavCol3Aria: "Kontakt",
+                fCol3Title: "Kontakt",
+                footerRights: "Wszelkie prawa zastrzeżone.",
+                slides: [
+                    {
+                        label: "NOWOŚĆ",
+                        title: "Wejdź do nowego świata gier",
+                        description: "Znajdź nowe gry, sprzęt i akcesoria w jednym miejscu.",
+                        image: "https://images.unsplash.com/photo-1605901309584-818e25960a8f?auto=format&fit=crop&w=1400&q=85"
+                    },
+                    {
+                        label: "GAMING",
+                        title: "Wejdź na wyższy poziom gry",
+                        description: "Czerp więcej przyjemności z rozgrywki dzięki nowoczesnemu sprzętowi.",
+                        image: "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1400&q=85"
+                    },
+                    {
+                        label: "ACCESSORIES",
+                        title: "Stworzone dla zapalonych graczy",
+                        description: "Kontrolery, słuchawki i inne akcesoria gamingowe.",
+                        image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1400&q=85"
+                    }
+                ]
+            }
+        };
+
+        let currentLang = "ru";
+        let currentSlide = 0;
+
+        const heroImage = document.getElementById("heroImage");
+        const heroLabel = document.getElementById("heroLabel");
+        const heroTitle = document.getElementById("heroTitle");
+        const heroDescription = document.getElementById("heroDescription");
+        const dots = document.querySelectorAll(".slider-dot");
+        const langButtons = document.querySelectorAll(".lang-btn");
+
+        function applyTranslations(lang) {
+            currentLang = lang;
+            const dict = i18n[lang] || i18n.ru;
+
+            document.documentElement.lang = lang;
+            document.title = dict.pageTitle;
+
+            const metaDesc = document.querySelector('meta[name="description"]');
+            if (metaDesc) {
+                metaDesc.setAttribute("content", dict.metaDesc);
+            }
+
+            document.querySelectorAll("[data-i18n]").forEach((el) => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key] !== undefined) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            document.querySelectorAll("[data-i18n-alt]").forEach((el) => {
+                const key = el.getAttribute("data-i18n-alt");
+                if (dict[key] !== undefined) {
+                    el.alt = dict[key];
+                }
+            });
+
+            document.querySelectorAll("[data-i18n-aria]").forEach((el) => {
+                const key = el.getAttribute("data-i18n-aria");
+                if (dict[key] !== undefined) {
+                    el.setAttribute("aria-label", dict[key]);
+                }
+            });
+
+            langButtons.forEach((btn) => {
+                btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
+            });
+
+            const activeSlideData = dict.slides[currentSlide];
+            heroLabel.textContent = activeSlideData.label;
+            heroTitle.textContent = activeSlideData.title;
+            heroDescription.textContent = activeSlideData.description;
+        }
+
+        function showSlide(index) {
+            currentSlide = index;
+            const slideData = (i18n[currentLang] || i18n.ru).slides[currentSlide];
+
+            heroImage.style.opacity = "0";
+
+            setTimeout(function () {
+                heroImage.src = slideData.image;
+                heroLabel.textContent = slideData.label;
+                heroTitle.textContent = slideData.title;
+                heroDescription.textContent = slideData.description;
+                heroImage.style.opacity = "1";
+            }, 300);
+
+            dots.forEach(function (dot, dotIdx) {
+                dot.classList.toggle("active", dotIdx === currentSlide);
+            });
+        }
+
+        document.getElementById("next").addEventListener("click", function () {
+            currentSlide++;
+            if (currentSlide >= i18n.ru.slides.length) {
+                currentSlide = 0;
+            }
+            showSlide(currentSlide);
+        });
+
+        document.getElementById("prev").addEventListener("click", function () {
+            currentSlide--;
+            if (currentSlide < 0) {
+                currentSlide = i18n.ru.slides.length - 1;
+            }
+            showSlide(currentSlide);
+        });
+
+        dots.forEach(function (dot, index) {
+            dot.addEventListener("click", function () {
+                showSlide(index);
+            });
+        });
+
+        langButtons.forEach(function (btn) {
+            btn.addEventListener("click", function () {
+                const lang = btn.getAttribute("data-lang");
+                applyTranslations(lang);
+            });
+        });
+
+        setInterval(function () {
+            currentSlide++;
+            if (currentSlide >= i18n.ru.slides.length) {
+                currentSlide = 0;
+            }
+            showSlide(currentSlide);
+        }, 5000);
+
+        applyTranslations("ru");
+    </script>
+</body>
+</html>
